@@ -303,6 +303,13 @@ This TODO tracks all work items for Agent Nexus. Tasks are organized by phase an
   - [x] Add budget token support
   - [ ] Add thinking tests
 
+- [ ] 🔴 Resolve type conflicts in anthropic provider
+  - [ ] Fix Message enum conflicts
+  - [ ] Resolve duplicate trait implementations
+  - [ ] Complete LanguageModel.generate() implementation
+  - [ ] Complete LanguageModel.stream() implementation
+  - [ ] Add integration tests with actual API calls
+
 - [ ] 🟡 Add comprehensive error handling and retries
   - [ ] Implement retry strategies
   - [ ] Add timeout handling
@@ -1508,5 +1515,5 @@ This TODO tracks all work items for Agent Nexus. Tasks are organized by phase an
 
 ---
 
-*Last Updated: 2026-01-29 15:00 UTC*
+*Last Updated: 2026-01-29 16:00 UTC*
 *Version: 1.0*
