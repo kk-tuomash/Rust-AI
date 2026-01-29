@@ -40,7 +40,7 @@ pub mod types;
 
 pub use client::{
     AnthropicClient, AnthropicConfig, AnthropicRequestError,
-    post_request, parse_sse_event, SSEEvent, SSEUsage,
+    SSEEvent, SSEUsage,
 };
 pub use model::AnthropicLanguageModel;
 pub use provider::AnthropicProvider;

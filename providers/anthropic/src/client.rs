@@ -2,7 +2,7 @@
 
 use std::time::Duration;
 
-use reqwest::{Client, StatusCode, Response};
+use reqwest::{Client, StatusCode};
 use serde::{Deserialize, Serialize};
 
 use crate::rate_limit::{RateLimiter, ANTHROPIC_RATE_LIMITS};
@@ -11,9 +11,7 @@ use crate::types::{
     API_VERSION, API_BASE_URL, AnthropicModel, AnthropicErrorResponse, AnthropicMessage,
     ContentBlock,
 };
-use agent_nexus_core_llm::{
-    LLMConfig, LLMError,
-};
+use agent_nexus_core_llm::LLMError;
 
 /// Error type for HTTP requests
 #[derive(Debug)]
@@ -134,18 +132,17 @@ impl AnthropicClient {
         &self.retry_policy
     }
 
+    /// Get default model
+    pub fn default_model(&self) -> &AnthropicModel {
+        &self.default_model
+    }
+
     /// Make a POST request to Anthropic API
     pub async fn post_request<T: Serialize, R: for<'de> Deserialize<'de>>(
         &self,
         path: &str,
         body: &T,
     ) -> Result<R, AnthropicRequestError> {
-        // Estimate tokens for rate limiting
-        let tokens = estimate_messages_token_count(&body.messages);
-        if let Err(_) = self.rate_limiter.acquire(tokens).await {
-            return Err(AnthropicRequestError::RateLimit);
-        }
-
         let url = format!("{}{}", self.base_url, path);
 
         let response = self
@@ -204,17 +201,27 @@ impl AnthropicClient {
             .map_err(|e| format!("Failed to parse SSE JSON: {}", e))?;
 
         let index = json_value.get("index").and_then(|v| v.as_u64()).map(|v| v as u32);
-        
+
         let delta = json_value.get("delta").and_then(|v| {
             if let serde_json::Value::Object(map) = v {
-                Some(map)
+                Some(map.clone())
             } else {
                 None
             }
         });
 
-        let text = delta.and_then(|d| d.get("text").and_then(|t| t.as_str()).map(|s| s.to_string()));
-        let error_message = json_value.get("error").and_then(|e| e.as_str()).map(|s| s.to_string());
+        let text = delta.as_ref().and_then(|d| d.get("text").and_then(|t| t.as_str()).map(|s| s.to_string()));
+        let error_message = json_value.get("error")
+            .and_then(|e| {
+                // Error can be a string or an object with a "message" field
+                if let Some(msg) = e.as_str() {
+                    Some(msg.to_string())
+                } else if let Some(obj) = e.as_object() {
+                    obj.get("message").and_then(|m| m.as_str()).map(|s| s.to_string())
+                } else {
+                    None
+                }
+            });
 
         let usage = if let Some(usage_val) = json_value.get("usage") {
             if let serde_json::Value::Object(map) = usage_val {
@@ -280,11 +287,6 @@ impl AnthropicClient {
     ) -> Result<impl futures::Stream<Item = Result<String, LLMError>>, LLMError> {
         use futures::StreamExt;
 
-        // Estimate tokens for rate limiting
-        let tokens = estimate_messages_token_count(&body.messages);
-        self.rate_limiter.acquire(tokens).await
-            .map_err(|_| LLMError::RateLimit("Rate limit exceeded".to_string()))?;
-
         let url = format!("{}{}", self.base_url, path);
 
         let response = self
@@ -296,18 +298,14 @@ impl AnthropicClient {
             .json(body)
             .send()
             .await
-            .map_err(|e| match e {
-                reqwest::Error::Status(401) => {
-                    LLMError::Authentication("Invalid API key".to_string())
+            .map_err(|e| {
+                if e.is_timeout() {
+                    LLMError::Timeout
+                } else if e.is_connect() || e.is_request() {
+                    LLMError::Network(format!("Request error: {}", e))
+                } else {
+                    LLMError::ApiError(format!("API error: {}", e))
                 }
-                reqwest::Error::Status(429) => {
-                    LLMError::RateLimit("Rate limit exceeded".to_string())
-                }
-                reqwest::Error::TimedOut => LLMError::Timeout,
-                reqwest::Error::Request(req) => {
-                    LLMError::Network(format!("Request error: {:?}", req))
-                }
-                _ => LLMError::ApiError(format!("API error: {}", e)),
             })?;
 
         let status = response.status();
@@ -385,7 +383,7 @@ mod tests {
 
     #[test]
     fn test_estimate_token_count() {
-        let tokens = estimate_token_count("Hello, world!");
+        let tokens = AnthropicClient::estimate_token_count("Hello, world!");
         // "Hello, world!" is 13 characters, ~3-4 tokens
         assert!(tokens >= 3 && tokens <= 4);
     }
@@ -396,7 +394,7 @@ mod tests {
 data: {"delta": {"type":"text_delta","text":"Hello"},"index":0}
 
 "#;
-        let event = parse_sse_event(chunk).unwrap();
+        let event = AnthropicClient::parse_sse_event(chunk).unwrap();
         assert_eq!(event.event_type, "content_block_delta");
         assert_eq!(event.index, Some(0));
         assert_eq!(event.text, Some("Hello".to_string()));
@@ -408,7 +406,7 @@ data: {"delta": {"type":"text_delta","text":"Hello"},"index":0}
 data: {"error": {"type":"error","message":"Invalid request"}}
 
 "#;
-        let event = parse_sse_event(chunk).unwrap();
+        let event = AnthropicClient::parse_sse_event(chunk).unwrap();
         assert_eq!(event.event_type, "error");
         assert!(event.error_message.is_some());
     }

@@ -2,12 +2,9 @@
 
 use std::pin::Pin;
 use futures::Stream;
-use async_stream;
+use async_stream::stream;
 
-use crate::client::{
-    AnthropicClient, AnthropicRequestError, post_request, parse_sse_event,
-    AnthropicClient as _,
-};
+use crate::client::AnthropicClient;
 use crate::types::{
     AnthropicModel, AnthropicMessage, ContentBlock, MessageRole,
     AnthropicRequest, AnthropicResponse, StopReason,
@@ -247,8 +244,8 @@ impl LanguageModel for AnthropicLanguageModel {
 
     fn stream<'a>(
         &'a self,
-        messages: &'a [Message],
-        config: &'a LLMConfig,
+        _messages: &'a [Message],
+        _config: &'a LLMConfig,
     ) -> Pin<Box<dyn Stream<Item = Result<StreamEvent, LLMError>> + Send + 'a>> {
         // For now, return a simple stream with a "Done" event
         // Full SSE streaming will be implemented in a follow-up task

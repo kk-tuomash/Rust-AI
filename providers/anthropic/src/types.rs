@@ -1,7 +1,6 @@
 //! types.rs - Anthropic API types
 
 use serde::{Deserialize, Serialize};
-use std::collections::HashMap;
 
 /// Anthropic API version
 pub const API_VERSION: &str = "2023-06-01";

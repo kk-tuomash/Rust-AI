@@ -1,7 +1,5 @@
 //! provider.rs - Anthropic Provider trait implementation
 
-use std::sync::Arc;
-
 use crate::model::AnthropicLanguageModel;
 use crate::types::AnthropicModel;
 
