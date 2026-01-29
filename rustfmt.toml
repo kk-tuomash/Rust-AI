@@ -1,0 +1,80 @@
+# Rustfmt configuration for Agent Nexus
+# Enforces consistent formatting across the codebase
+
+# Maximum line width (100 is a good balance for readability)
+max_width = 100
+
+# Hard tabs or spaces? Spaces (indent_style = "Spaces")
+hard_tabs = false
+tab_spaces = 4
+
+# Newline style - use LF (Unix style) for consistency
+newline_style = "Unix"
+
+# Use field init shorthand for cleaner code
+use_field_init_shorthand = true
+
+# Use try shorthand for cleaner code
+use_try_shorthand = true
+
+# Force explicit types in public items for better API documentation
+# and to prevent type inference changes in public API
+pub_use_brace_style = "PreferSameLine"
+use_small_heuristics = "Default"
+
+# Import organization
+imports_granularity = "Crate"
+group_imports = "StdExternalCrate"
+reorder_imports = true
+
+# Struct field ordering - group related fields together
+struct_field_align_threshold = 0
+struct_lit_single_line = true
+
+# Function formatting
+fn_args_layout = "Tall"
+brace_style = "SameLineWhere"
+control_brace_style = "AlwaysSameLine"
+
+# Match expressions
+match_arm_blocks = true
+match_arm_leading_pipes = "Preserve"
+match_block_trailing_comma = true
+
+# Comments and docstrings
+comment_width = 100
+wrap_comments = true
+normalize_comments = true
+normalize_doc_attributes = true
+
+# Chains
+chain_width = 80
+format_code_in_doc_comments = true
+
+# Arrays and vectors
+array_width = 80
+attr_fn_like_width = 80
+
+# Control flow
+single_line_if_else_max_width = 100
+
+# Misc
+format_strings = true
+hex_literal_case = "Preserve"
+overflow_delimited_expr = true
+remove_nested_parens = true
+reorder_impl_items = true
+short_array_element_width_threshold = 10
+skip_children = false
+trailing_comma = "Vertical"
+trailing_semicolon = true
+type_punctuation_density = "Wide"
+unstable_features = false
+blank_lines_upper_bound = 1
+blank_lines_lower_bound = 0
+merge_derives = true
+use_std = true
+version = "Two"
+
+# Edition-specific settings
+edition_2021 = true

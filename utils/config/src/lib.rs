@@ -1,3 +1,3 @@
-//! utils/config
-//!
-//! Part of Agent Nexus - The most advanced AI agent backend.
+//! Utils module: utils/config
+
+// Placeholder implementation

@@ -1,0 +1,22 @@
+[package]
+name = "agent-nexus-core"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+# Workspace dependencies
+agent-nexus-core-llm = { path = "llm" }
+agent-nexus-core-tools = { path = "tools" }
+agent-nexus-core-agents = { path = "agents" }
+agent-nexus-core-storage = { path = "storage" }
+tokio = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+anyhow = { workspace = true }
+tracing = { workspace = true }
+
+[dev-dependencies]
+tokio-test = "0.4"

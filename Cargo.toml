@@ -1,28 +1,35 @@
 [package]
 name = "agent-nexus"
-version = "0.1.0"
-edition = "2021"
-rust-version = "1.75"
-authors = ["Your Name <your.email@example.com>"]
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
 description = "The most advanced AI agent backend - feature-rich, performant, and production-ready"
-license = "MIT OR Apache-2.0"
 repository = "https://github.com/yourusername/agent-nexus"
 keywords = ["ai", "agent", "llm", "anthropic", "openai"]
 categories = ["api-bindings", "asynchronous"]
 
 [workspace]
+resolver = "2"
 members = [
     "core",
-    "providers/*",
-    "tools/*",
-    "server",
-    "sdk/*",
+    "core/types",
+    "core/llm",
+    "core/tools",
+    "core/agents",
+    "core/sessions",
+    "core/storage",
+    "core/permissions",
+    "core/events",
     "utils/*",
 ]
 
 [workspace.package]
+name = "agent-nexus"
 version = "0.1.0"
 edition = "2021"
+rust-version = "1.75"
+authors = ["Your Name <your.email@example.com>"]
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/yourusername/agent-nexus"
 
@@ -94,6 +101,10 @@ console-subscriber = "0.2"
 # Async traits
 async-trait = "0.1"
 
+# Stream utilities
+pin-project = "1.1"
+async-stream = "0.3"
+
 # Cancellation
 cancellation = "0.1"
 tokio-cron-scheduler = "0.10"
@@ -106,7 +117,6 @@ config = { version = "0.14", features = ["toml", "yaml", "json"] }
 
 # MCP (Model Context Protocol)
 serde_yaml = "0.9"
-async-stream = "0.3"
 
 # SSH/Remote execution
 russh = "0.43"
@@ -115,6 +125,9 @@ russh-keys = "0.43"
 # Testing
 proptest = "1.4"
 criterion = "0.5"
+tempfile = "3.9"
+pretty_assertions = "1.4"
+mockall = "0.12"
 
 [package.metadata.docs.rs]
 all-features = true

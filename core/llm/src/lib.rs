@@ -9,8 +9,11 @@ pub mod registry;
 pub mod transform;
 pub mod stream;
 
-pub use traits::{LanguageModel, Provider};
-pub use types::*;
+pub use traits::{LanguageModel, Provider, LLMError, ProviderError};
+pub use types::{LLMConfig, LLMResponse, TokenUsage, FinishReason, StreamEvent};
 pub use registry::ProviderRegistry;
 pub use transform::MessageTransformer;
-pub use stream::{StreamEvent, StreamResult};
+pub use stream::StreamResult;
+
+// Re-export types from the types crate
+pub use agent_nexus_types::{Message, MessagePart, ToolCall, ToolResult};

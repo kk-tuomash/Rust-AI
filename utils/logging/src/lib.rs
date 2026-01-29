@@ -1,3 +1,1 @@
-//! utils/logging
-//!
-//! Part of Agent Nexus - The most advanced AI agent backend.
+//! Utils module: logging

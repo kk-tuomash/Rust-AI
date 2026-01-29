@@ -7,6 +7,7 @@ license.workspace = true
 
 [dependencies]
 # Workspace dependencies
+agent-nexus-types = { path = "../types" }
 tokio = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }
@@ -15,6 +16,9 @@ thiserror = { workspace = true }
 anyhow = { workspace = true }
 tracing = { workspace = true }
 http = { workspace = true }
+futures = "0.3"
+pin-project = "1.1"
+async-stream = "0.3"
 
 [dev-dependencies]
 tokio-test = "0.4"

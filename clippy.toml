@@ -1,0 +1,71 @@
+# Clippy configuration for Agent Nexus
+# Fine-tunes linter rules for this project
+
+# Cognitive complexity threshold - higher for complex algorithms
+cognitive-complexity-threshold = 30
+
+# Type complexity threshold - allow complex types in this codebase
+type-complexity-threshold = 250
+
+# Documentation requirements
+missing-docs-in-private-items = false
+
+# Allow certain patterns that are acceptable in this codebase
+allowed-names = ["n", "i", "j", "x", "y", "ctx", "req", "res"]
+
+# Disallow certain patterns
+disallowed-names = []
+
+# Allow expect/unwrap with explicit messages
+allow-expect-in-tests = true
+allow-unwrap-in-tests = true
+
+# Performance and correctness
+too-many-arguments-threshold = 7
+
+# Literals
+literal-representation-threshold = 20
+
+# Stack size
+vec-box-size-threshold = 1048576  # 1 MB
+
+# Maximum trait bounds
+max-trait-bounds = 5
+
+# Documentation quality
+missing-docs-in-private-items = false
+
+# Suppress noisy lints
+allow-dbg-in-tests = true
+
+# Enforce error handling
+expect-used = false
+unwrap-used = false
+indexing-slicing = false
+
+# Memory efficiency
+blacklisted-names = ["temp", "tmp"]
+
+# Function size
+function-body-width-threshold = 200
+
+# Item complexity
+too-many-lines-threshold = 100
+
+# Macro usage
+macro-markers = ["log::", "debug!", "info!", "warn!", "error!"]
+
+# String additions
+string-add-allow-one-arg-in-tests = true
+
+# Performance
+vec-init-size-threshold = 32
+
+# Regex usage
+regex-syntax-in-comments = "allow"
+
+# Single-char binding names
+single-char-binding-names-threshold = 4
+
+# Future compatibility
+warn-on-all-wildcard-imports = true

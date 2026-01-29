@@ -1,0 +1,52 @@
+# Cargo configuration for Agent Nexus
+
+# Build configuration
+[build]
+# Use incremental compilation for faster builds
+incremental = true
+
+# Target configuration
+[target.x86_64-unknown-linux-gnu]
+rustflags = ["-C", "link-arg=-fuse-ld=lld"]
+
+# Profile configuration
+[profile.dev]
+# Optimize dependencies even in dev mode
+opt-level = 0
+debug = true
+split-debuginfo = "unpacked"
+
+[profile.test]
+# Optimized test builds for faster execution
+opt-level = 2
+debug = true
+
+[profile.release]
+# Maximum optimization for production
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+strip = true
+panic = "abort"
+
+[profile.bench]
+# Inherit from release with debug info
+inherits = "release"
+debug = true
+strip = false
+
+# Test configuration
+[env]
+RUST_LOG = "info"
+RUST_BACKTRACE = "1"
+
+# Network testing
+NET_TESTS = "true"
+
+# Doc configuration
+[doc]
+# Document private items for internal docs
+document-private-items = false
+
+# Enable all features for documentation
+all-features = true

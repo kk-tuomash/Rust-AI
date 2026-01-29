@@ -1,0 +1,11 @@
+/home/tuomas/Library/opencode/Github/agent-nexus/target/debug/deps/tokio_test-fa4b571c921688f5.d: /home/tuomas/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tokio-test-0.4.5/src/lib.rs /home/tuomas/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tokio-test-0.4.5/src/io.rs /home/tuomas/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tokio-test-0.4.5/src/stream_mock.rs /home/tuomas/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tokio-test-0.4.5/src/macros.rs /home/tuomas/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tokio-test-0.4.5/src/task.rs
+
+/home/tuomas/Library/opencode/Github/agent-nexus/target/debug/deps/libtokio_test-fa4b571c921688f5.rlib: /home/tuomas/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tokio-test-0.4.5/src/lib.rs /home/tuomas/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tokio-test-0.4.5/src/io.rs /home/tuomas/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tokio-test-0.4.5/src/stream_mock.rs /home/tuomas/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tokio-test-0.4.5/src/macros.rs /home/tuomas/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tokio-test-0.4.5/src/task.rs
+
+/home/tuomas/Library/opencode/Github/agent-nexus/target/debug/deps/libtokio_test-fa4b571c921688f5.rmeta: /home/tuomas/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tokio-test-0.4.5/src/lib.rs /home/tuomas/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tokio-test-0.4.5/src/io.rs /home/tuomas/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tokio-test-0.4.5/src/stream_mock.rs /home/tuomas/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tokio-test-0.4.5/src/macros.rs /home/tuomas/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tokio-test-0.4.5/src/task.rs
+
+/home/tuomas/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tokio-test-0.4.5/src/lib.rs:
+/home/tuomas/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tokio-test-0.4.5/src/io.rs:
+/home/tuomas/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tokio-test-0.4.5/src/stream_mock.rs:
+/home/tuomas/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tokio-test-0.4.5/src/macros.rs:
+/home/tuomas/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tokio-test-0.4.5/src/task.rs:

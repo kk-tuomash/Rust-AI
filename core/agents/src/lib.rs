@@ -1,3 +1,5 @@
-//! core/agents
-//!
-//! Part of Agent Nexus - The most advanced AI agent backend.
+//! Core agent abstraction for Agent Nexus
+
+pub mod agent;
+
+pub use agent::{AgentTrait, AgentError, SimpleAgent};

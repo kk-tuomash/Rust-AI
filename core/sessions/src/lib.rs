@@ -1,3 +1,5 @@
-//! core/sessions
-//!
-//! Part of Agent Nexus - The most advanced AI agent backend.
+//! Core session management for Agent Nexus
+
+pub mod session;
+
+pub use session::Session;
