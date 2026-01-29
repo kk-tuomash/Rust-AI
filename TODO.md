@@ -379,29 +379,29 @@ This TODO tracks all work items for Agent Nexus. Tasks are organized by phase an
   - [x] Add tool execution integration
   - [x] Add tool call tests
 
-- [ ] 🔴 Implement Z.ai HTTP client
-  - [ ] Create `providers/zai/src/client.rs`
-  - [ ] Implement HTTP client with reqwest
-  - [ ] Add retry logic
-  - [ ] Add error handling
-  - [ ] Add client tests
+- [x] ✅ Implement Z.ai HTTP client
+  - [x] Create `providers/zai/src/client.rs`
+  - [x] Implement HTTP client with reqwest
+  - [x] Add retry logic
+  - [x] Add error handling
+  - [x] Add client tests
 
-- [ ] 🔴 Support Z.ai models
-  - [ ] Add model support
-  - [ ] Add model configuration
-  - [ ] Add model tests
+- [x] ✅ Support Z.ai models
+  - [x] Add model support
+  - [x] Add model configuration
+  - [x] Add model tests
 
-- [ ] 🔴 Implement tool calling for Z.ai
-  - [ ] Implement function calling
-  - [ ] Implement tool result formatting
-  - [ ] Add tool execution integration
-  - [ ] Add tool call tests
+- [x] ✅ Implement tool calling for Z.ai
+  - [x] Implement function calling
+  - [x] Implement tool result formatting
+  - [x] Add tool execution integration
+  - [x] Add tool call tests
 
-- [ ] 🔴 Add provider-specific feature detection
-  - [ ] Detect tool calling support
-  - [ ] Detect streaming support
-  - [ ] Detect special features
-  - [ ] Add feature flags
+- [x] ✅ Add provider-specific feature detection
+  - [x] Detect tool calling support
+  - [x] Detect streaming support
+  - [x] Detect special features
+  - [x] Add feature flags
 
 - [ ] 🔴 Implement multi-provider failover
   - [ ] Add provider priority
