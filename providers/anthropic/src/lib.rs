@@ -52,13 +52,16 @@ pub use types::{
     StopReason,
     AnthropicResponse,
     AnthropicRequest,
+    AnthropicErrorResponse,
     API_VERSION,
     API_BASE_URL,
     StreamDelta,
+    StreamDeltaContent,
     StreamMessage,
-    MessagePart as NexusMessagePart,
-    ToolCall as NexusToolCall,
+    ImageSource,
 };
+pub use agent_nexus_types::MessagePart as NexusMessagePart;
+pub use agent_nexus_types::ToolCall as NexusToolCall;
 pub use rate_limit::{RateLimiter, RateLimits, ANTHROPIC_RATE_LIMITS};
 pub use retry::{RetryPolicy, RetryConfig, retry_with_backoff};
 
