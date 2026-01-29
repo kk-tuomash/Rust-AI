@@ -27,6 +27,8 @@
 - Conversation history and tracking (sessions)
 - Tool integration and execution
 - Model provider support (OpenAI, Anthropic, Z.ai, Grok, Google, etc.)
+- Allow the use of existing subscriptions for model providers (OpenAI, Anthropic, etc.)
+- Local models (Ollama, llama-cpp, etc.)
 - Streaming and async operations
 - Error handling and retries
 - Graceful degradation
@@ -34,3 +36,4 @@
 - Workflows, commands, agents, skills, tools
 - Remote execution capabilities (ssh to remote machines, execute tools there and get results back)
 - Progress tracking and status updates
+- Handle multi-agent systems (multiple agents working together) efficiently, share only the necessary context to each agent to save context size

@@ -179,6 +179,27 @@ dependencies = [
 ]
 
 [[package]]
+name = "agent-nexus-provider-openai"
+version = "0.1.0"
+dependencies = [
+ "agent-nexus-core-llm",
+ "agent-nexus-types",
+ "anyhow",
+ "async-stream",
+ "async-trait",
+ "chrono",
+ "futures",
+ "reqwest 0.12.28",
+ "serde",
+ "serde_json",
+ "thiserror",
+ "tokio",
+ "tokio-test",
+ "tracing",
+ "wiremock",
+]
+
+[[package]]
 name = "agent-nexus-provider-zai"
 version = "0.1.0"
 dependencies = [
