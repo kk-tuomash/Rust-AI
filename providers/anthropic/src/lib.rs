@@ -38,7 +38,10 @@ pub mod rate_limit;
 pub mod retry;
 pub mod types;
 
-pub use client::{AnthropicClient, AnthropicConfig};
+pub use client::{
+    AnthropicClient, AnthropicConfig, AnthropicRequestError,
+    post_request, parse_sse_event, SSEEvent, SSEUsage,
+};
 pub use model::AnthropicLanguageModel;
 pub use provider::AnthropicProvider;
 pub use types::{

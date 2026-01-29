@@ -199,13 +199,13 @@ mod tests {
             tokens_per_request: 50,
         });
 
-        // First request should succeed (50 tokens)
+        // First request: 25 tokens - should succeed
         assert!(limiter.acquire(25).await.is_ok());
 
-        // Second request should succeed (25 tokens)
+        // Second request: 25 tokens - should succeed
         assert!(limiter.acquire(25).await.is_ok());
 
-        // Third request should succeed (remaining 50 tokens)
+        // Third request: 50 tokens - should succeed
         assert!(limiter.acquire(50).await.is_ok());
     }
 
