@@ -17,5 +17,13 @@ tracing = { workspace = true }
 http = { workspace = true }
 reqwest = { workspace = true }
 
+# Internal dependencies
+agent-nexus-core-llm = { path = "../../core/llm" }
+agent-nexus-types = { path = "../../core/types" }
+
+# External dependencies
+futures = "0.3"
+async-stream = "0.3"
+
 [dev-dependencies]
 tokio-test = "0.4"
