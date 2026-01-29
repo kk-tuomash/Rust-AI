@@ -2,7 +2,6 @@
 
 use std::pin::Pin;
 use futures::Stream;
-use async_stream::stream;
 
 use crate::client::AnthropicClient;
 use crate::types::{
@@ -244,28 +243,186 @@ impl LanguageModel for AnthropicLanguageModel {
 
     fn stream<'a>(
         &'a self,
-        _messages: &'a [Message],
-        _config: &'a LLMConfig,
+        messages: &'a [Message],
+        config: &'a LLMConfig,
     ) -> Pin<Box<dyn Stream<Item = Result<StreamEvent, LLMError>> + Send + 'a>> {
-        // For now, return a simple stream with a "Done" event
-        // Full SSE streaming will be implemented in a follow-up task
-        Box::pin(stream! {
-            yield Ok(StreamEvent::Done {
-                response: LLMResponse {
-                    content: "Streaming placeholder".to_string(),
-                    tool_calls: vec![],
-                    usage: TokenUsage {
-                        input_tokens: 0,
-                        output_tokens: 0,
-                        cache_read_tokens: None,
-                        cache_write_tokens: None,
-                        total_tokens: 0,
-                    },
-                    finish_reason: FinishReason::Stop,
-                    model: self.model.as_str().to_string(),
-                    request_id: "placeholder".to_string(),
-                },
-            });
+        use futures::StreamExt;
+
+        // Convert messages to Anthropic format
+        let (system_prompt, anthropic_messages) =
+            Self::convert_to_anthropic(messages, None);
+
+        // Build Anthropic request with streaming enabled
+        let request = AnthropicRequest {
+            model: self.model.as_str().to_string(),
+            max_tokens: config.max_tokens.unwrap_or(4096),
+            messages: anthropic_messages,
+            system: system_prompt,
+            tools: if config.enable_tools && !config.tools.is_empty() {
+                Some(
+                    config
+                        .tools
+                        .iter()
+                        .map(|tool| crate::types::ToolDefinition {
+                            name: tool.name.clone(),
+                            description: String::new(),
+                            input_schema: serde_json::json!({"type":"object"}),
+                        })
+                        .collect(),
+                )
+            } else {
+                None
+            },
+            temperature: config.temperature,
+            top_p: config.top_p,
+            top_k: config.top_k,
+            stop_sequences: if config.stop_sequences.is_empty() {
+                None
+            } else {
+                Some(config.stop_sequences.clone())
+            },
+            stream: Some(true),
+        };
+
+        let client = self.client.clone();
+        let model_name = self.model.as_str().to_string();
+
+        Box::pin(async_stream::stream! {
+            // Make streaming POST request
+            match client.post_stream("/v1/messages", &request).await {
+                Ok(mut chunk_stream) => {
+                    let mut full_content = String::new();
+                    let mut tool_calls_data: std::collections::HashMap<u32, (String, String, String)> = std::collections::HashMap::new(); // (id, name, partial_json)
+                    let mut input_tokens = 0u32;
+                    let mut output_tokens = 0u32;
+                    let mut cache_read_tokens: Option<u32> = None;
+                    let mut cache_write_tokens: Option<u32> = None;
+
+                    // Process SSE chunks
+                    while let Some(chunk_result) = chunk_stream.next().await {
+                        match chunk_result {
+                            Ok(chunk) => {
+                                // Parse SSE events from chunk
+                                // Anthropic sends events as "event: <type>\ndata: <json>\n\n"
+                                for line in chunk.lines() {
+                                    if line.starts_with("event:") {
+                                        let _event_type = line[6..].trim();
+                                        // Next line should be "data:"
+                                    } else if line.starts_with("data:") {
+                                        let data_str = line[5..].trim();
+                                        if data_str.is_empty() || data_str == "[DONE]" {
+                                            continue;
+                                        }
+
+                                        // Parse JSON data
+                                        if let Ok(sse_event) = crate::client::AnthropicClient::parse_sse_event(data_str) {
+                                            // Convert Anthropic SSE events to Nexus StreamEvents
+                                            match sse_event.event_type.as_str() {
+                                                "content_block_delta" => {
+                                                    // Content delta (text or tool call)
+                                                    if let Some(ref text) = sse_event.text {
+                                                        if let Some(index) = sse_event.index {
+                                                            yield Ok(StreamEvent::ContentDelta {
+                                                                delta: text.clone(),
+                                                                index,
+                                                            });
+                                                            full_content.push_str(text);
+                                                        }
+                                                    }
+
+                                                    // Tool call delta
+                                                    if let Some(ref delta) = sse_event.delta {
+                                                        if let (Some(index), Some(id)) = (sse_event.index, delta.get("id").and_then(|v| v.as_str())) {
+                                                            let name = delta.get("name").and_then(|v: &serde_json::Value| v.as_str()).unwrap_or_default().to_string();
+                                                            let entry = tool_calls_data.entry(index).or_insert_with(|| (id.to_string(), name, String::new()));
+
+                                                            if let Some(input) = delta.get("input") {
+                                                                if let Some(partial_json) = input.get("partial_json").and_then(|v: &serde_json::Value| v.as_str()) {
+                                                                    entry.2.push_str(partial_json);
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                                "message_delta" => {
+                                                    // Message delta (usage updates)
+                                                    if let Some(ref usage) = sse_event.usage {
+                                                        input_tokens = usage.input_tokens;
+                                                        output_tokens = usage.output_tokens;
+                                                        cache_read_tokens = usage.cache_read_input_tokens;
+                                                        cache_write_tokens = usage.cache_creation_input_tokens;
+
+                                                        yield Ok(StreamEvent::UsageUpdate {
+                                                            usage: TokenUsage {
+                                                                input_tokens,
+                                                                output_tokens,
+                                                                cache_read_tokens,
+                                                                cache_write_tokens,
+                                                                total_tokens: input_tokens + output_tokens,
+                                                            },
+                                                        });
+                                                    }
+                                                }
+                                                "message_stop" | "content_block_stop" => {
+                                                    // Stream is complete - parse accumulated tool call JSON
+                                                    let mut tool_calls: Vec<ToolCall> = Vec::new();
+                                                    for (id, name, partial_json) in tool_calls_data.clone().into_values() {
+                                                        // Parse accumulated JSON
+                                                        let arguments: serde_json::Value = match serde_json::from_str(&partial_json) {
+                                                            Ok(v) => v,
+                                                            Err(_) => serde_json::Value::Null,
+                                                        };
+
+                                                        tool_calls.push(ToolCall {
+                                                            id,
+                                                            name,
+                                                            arguments,
+                                                        });
+                                                    }
+
+                                                    yield Ok(StreamEvent::Done {
+                                                        response: LLMResponse {
+                                                            content: full_content.clone(),
+                                                            tool_calls,
+                                                            usage: TokenUsage {
+                                                                input_tokens,
+                                                                output_tokens,
+                                                                cache_read_tokens,
+                                                                cache_write_tokens,
+                                                                total_tokens: input_tokens + output_tokens,
+                                                            },
+                                                            finish_reason: FinishReason::Stop,
+                                                            model: model_name.clone(),
+                                                            request_id: "streamed".to_string(),
+                                                        },
+                                                    });
+                                                    break;
+                                                }
+                                                "error" => {
+                                                    if let Some(ref error_msg) = sse_event.error_message {
+                                                        yield Err(LLMError::ApiError(error_msg.clone()));
+                                                        break;
+                                                    }
+                                                }
+                                                _ => {
+                                                    // Ignore unknown event types
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                            Err(e) => {
+                                yield Err(e);
+                                break;
+                            }
+                        }
+                    }
+                }
+                Err(e) => {
+                    yield Err(e);
+                }
+            }
         })
     }
 

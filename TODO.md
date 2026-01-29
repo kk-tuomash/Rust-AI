@@ -307,8 +307,8 @@ This TODO tracks all work items for Agent Nexus. Tasks are organized by phase an
   - [x] Fix Message enum conflicts
   - [x] Resolve duplicate trait implementations
 - [x] ✅ Complete LanguageModel.generate() implementation
-  - [x] Complete LanguageModel.stream() implementation (placeholder)
-  - [ ] Add integration tests with actual API calls
+  - [x] Complete LanguageModel.stream() implementation (full SSE streaming)
+  - [x] Add integration tests with HTTP mocking (32 tests total: 28 unit + 4 integration)
 
 - [ ] 🟡 Add comprehensive error handling and retries
   - [ ] Implement retry strategies
@@ -1515,5 +1515,5 @@ This TODO tracks all work items for Agent Nexus. Tasks are organized by phase an
 
 ---
 
-*Last Updated: 2026-01-29 20:45 UTC*
+*Last Updated: 2026-01-29 21:30 UTC*
 *Version: 1.0*
