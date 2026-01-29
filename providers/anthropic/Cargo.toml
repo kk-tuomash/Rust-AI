@@ -1,0 +1,41 @@
+[package]
+name = "agent-nexus-provider-anthropic"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+# Core dependencies
+agent-nexus-core-llm = { path = "../../core/llm" }
+agent-nexus-types = { path = "../../core/types" }
+
+# Async runtime
+tokio = { workspace = true, features = ["full"] }
+
+# HTTP client
+reqwest = { version = "0.12", features = ["json", "stream"] }
+
+# Serialization
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+# Error handling
+thiserror = { workspace = true }
+anyhow = { workspace = true }
+
+# Logging
+tracing = { workspace = true }
+
+# Time handling
+chrono = { workspace = true }
+
+# Async utilities
+futures = "0.3"
+async-trait = { workspace = true }
+async-stream = "0.3"
+
+[dev-dependencies]
+tokio-test = "0.4"
+mockito = "1.2"
+wiremock = "0.6"

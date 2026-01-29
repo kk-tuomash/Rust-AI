@@ -22,6 +22,8 @@ members = [
     "core/permissions",
     "core/events",
     "utils/*",
+    "providers/anthropic",
+    "providers/zai",
 ]
 
 [workspace.package]
