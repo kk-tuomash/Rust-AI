@@ -7,7 +7,10 @@ use serde::{Deserialize, Serialize};
 
 use crate::rate_limit::{RateLimiter, ANTHROPIC_RATE_LIMITS};
 use crate::retry::{RetryPolicy, RetryConfig};
-use crate::types::{API_VERSION, AnthropicModel};
+use crate::types::{
+    API_VERSION, API_BASE_URL, AnthropicModel, AnthropicErrorResponse, AnthropicMessage,
+    ContentBlock,
+};
 use agent_nexus_core_llm::{
     LLMConfig as NexusLLMConfig, LLMError,
 };
@@ -164,7 +167,7 @@ pub fn estimate_messages_token_count(messages: &[AnthropicMessage]) -> u64 {
                     ContentBlock::ToolResult { content, .. } => content.len(),
                     ContentBlock::Image { .. } => 0,
                 })
-                .sum()
+                .sum::<usize>()
         })
         .sum();
 

@@ -199,13 +199,13 @@ mod tests {
             tokens_per_request: 50,
         });
 
-        // First request should succeed
-        assert!(limiter.acquire(50).await.is_ok());
+        // First request should succeed (50 tokens)
+        assert!(limiter.acquire(25).await.is_ok());
 
-        // Second request should succeed
-        assert!(limiter.acquire(50).await.is_ok());
+        // Second request should succeed (25 tokens)
+        assert!(limiter.acquire(25).await.is_ok());
 
-        // Third request should succeed
+        // Third request should succeed (remaining 50 tokens)
         assert!(limiter.acquire(50).await.is_ok());
     }
 
@@ -248,7 +248,7 @@ mod tests {
     async fn test_token_tracker_reset() {
         use tokio::time::{sleep, Duration as TokioDuration};
 
-        let tracker = TokenTracker::new(Duration::from_secs(1));
+        let mut tracker = TokenTracker::new(Duration::from_secs(1));
         tracker.consumed = 100;
 
         // Window hasn't expired yet
