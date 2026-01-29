@@ -37,3 +37,4 @@
 - Remote execution capabilities (ssh to remote machines, execute tools there and get results back)
 - Progress tracking and status updates
 - Handle multi-agent systems (multiple agents working together) efficiently, share only the necessary context to each agent to save context size
+- Parallel agent execution

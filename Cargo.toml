@@ -11,21 +11,22 @@ categories = ["api-bindings", "asynchronous"]
 
 [workspace]
 resolver = "2"
-members = [
-    "core",
-    "core/types",
-    "core/llm",
-    "core/tools",
-    "core/agents",
-    "core/sessions",
-    "core/storage",
-    "core/permissions",
-    "core/events",
-    "utils/*",
-    "providers/anthropic",
-    "providers/openai",
-    "providers/zai",
-]
+ members = [
+     "core",
+     "core/types",
+     "core/llm",
+     "core/tools",
+     "core/agents",
+     "core/sessions",
+     "core/storage",
+     "core/permissions",
+     "core/events",
+     "utils/*",
+     "providers/anthropic",
+     "providers/openai",
+     "providers/google",
+     "providers/zai",
+ ]
 
 [workspace.package]
 name = "agent-nexus"
