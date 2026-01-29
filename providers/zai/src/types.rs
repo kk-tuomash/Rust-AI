@@ -2,44 +2,47 @@
 
 use serde::{Deserialize, Serialize};
 
-/// Z.ai API base URL
-pub const API_BASE_URL: &str = "https://api.z.ai/v1";
+/// Z.ai API base URL (general purpose)
+pub const API_BASE_URL: &str = "https://api.z.ai/api/paas/v4";
+
+/// Z.ai coding API endpoint (for coding scenarios only)
+pub const CODING_API_BASE_URL: &str = "https://api.z.ai/api/coding/paas/v4";
 
 /// Z.ai chat completions endpoint
 pub const CHAT_ENDPOINT: &str = "/chat/completions";
 
-/// Z.ai model identifiers
+/// Z.ai model identifiers (GLM series)
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 pub enum ZaiModel {
-    #[serde(rename = "zai-gpt-4-turbo")]
-    ZaiGPT4Turbo,
-    #[serde(rename = "zai-gpt-4")]
-    ZaiGPT4,
-    #[serde(rename = "zai-gpt-3.5-turbo")]
-    ZaiGPT35Turbo,
+    #[serde(rename = "glm-4.7")]
+    Glm4_7,
+    #[serde(rename = "glm-4.6v")]
+    Glm4_6v,
+    #[serde(rename = "glm-4.6b")]
+    Glm4_6b,
 }
 
 impl ZaiModel {
     /// Get the model name as a string
     pub fn as_str(&self) -> &'static str {
         match self {
-            ZaiModel::ZaiGPT4Turbo => "zai-gpt-4-turbo",
-            ZaiModel::ZaiGPT4 => "zai-gpt-4",
-            ZaiModel::ZaiGPT35Turbo => "zai-gpt-3.5-turbo",
+            ZaiModel::Glm4_7 => "glm-4.7",
+            ZaiModel::Glm4_6v => "glm-4.6v",
+            ZaiModel::Glm4_6b => "glm-4.6b",
         }
     }
 
-    /// Check if the model supports tool calling
+    /// Check if model supports tool calling
     pub fn supports_tools(&self) -> bool {
         true // All supported models support tools
     }
 
-    /// Get the context window size for the model
+    /// Get the context window size for model
     pub fn context_window(&self) -> usize {
         match self {
-            ZaiModel::ZaiGPT4Turbo => 128_000,
-            ZaiModel::ZaiGPT4 => 8_192,
-            ZaiModel::ZaiGPT35Turbo => 16_385,
+            ZaiModel::Glm4_7 => 128_000,
+            ZaiModel::Glm4_6v => 128_000,
+            ZaiModel::Glm4_6b => 128_000,
         }
     }
 }
@@ -55,9 +58,9 @@ impl std::str::FromStr for ZaiModel {
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         match s {
-            "zai-gpt-4-turbo" => Ok(ZaiModel::ZaiGPT4Turbo),
-            "zai-gpt-4" => Ok(ZaiModel::ZaiGPT4),
-            "zai-gpt-3.5-turbo" => Ok(ZaiModel::ZaiGPT35Turbo),
+            "glm-4.7" => Ok(ZaiModel::Glm4_7),
+            "glm-4.6v" => Ok(ZaiModel::Glm4_6v),
+            "glm-4.6b" => Ok(ZaiModel::Glm4_6b),
             _ => Err(format!("Unknown Z.ai model: {}", s)),
         }
     }
@@ -323,44 +326,44 @@ mod tests {
 
     #[test]
     fn test_zai_model_as_str() {
-        assert_eq!(ZaiModel::ZaiGPT4Turbo.as_str(), "zai-gpt-4-turbo");
-        assert_eq!(ZaiModel::ZaiGPT4.as_str(), "zai-gpt-4");
-        assert_eq!(ZaiModel::ZaiGPT35Turbo.as_str(), "zai-gpt-3.5-turbo");
+        assert_eq!(ZaiModel::Glm4_7.as_str(), "glm-4.7");
+        assert_eq!(ZaiModel::Glm4_6v.as_str(), "glm-4.6v");
+        assert_eq!(ZaiModel::Glm4_6b.as_str(), "glm-4.6b");
     }
 
     #[test]
     fn test_model_supports_tools() {
-        assert!(ZaiModel::ZaiGPT4Turbo.supports_tools());
-        assert!(ZaiModel::ZaiGPT4.supports_tools());
-        assert!(ZaiModel::ZaiGPT35Turbo.supports_tools());
+        assert!(ZaiModel::Glm4_7.supports_tools());
+        assert!(ZaiModel::Glm4_6v.supports_tools());
+        assert!(ZaiModel::Glm4_6b.supports_tools());
     }
 
     #[test]
     fn test_model_context_window() {
-        assert_eq!(ZaiModel::ZaiGPT4Turbo.context_window(), 128_000);
-        assert_eq!(ZaiModel::ZaiGPT4.context_window(), 8_192);
-        assert_eq!(ZaiModel::ZaiGPT35Turbo.context_window(), 16_385);
+        assert_eq!(ZaiModel::Glm4_7.context_window(), 128_000);
+        assert_eq!(ZaiModel::Glm4_6v.context_window(), 128_000);
+        assert_eq!(ZaiModel::Glm4_6b.context_window(), 128_000);
     }
 
     #[test]
     fn test_model_from_str() {
         assert_eq!(
-            "zai-gpt-4-turbo".parse::<ZaiModel>().unwrap(),
-            ZaiModel::ZaiGPT4Turbo
+            "glm-4.7".parse::<ZaiModel>().unwrap(),
+            ZaiModel::Glm4_7
         );
-        assert_eq!("zai-gpt-4".parse::<ZaiModel>().unwrap(), ZaiModel::ZaiGPT4);
+        assert_eq!("glm-4.6v".parse::<ZaiModel>().unwrap(), ZaiModel::Glm4_6v);
         assert_eq!(
-            "zai-gpt-3.5-turbo".parse::<ZaiModel>().unwrap(),
-            ZaiModel::ZaiGPT35Turbo
+            "glm-4.6b".parse::<ZaiModel>().unwrap(),
+            ZaiModel::Glm4_6b
         );
         assert!("invalid-model".parse::<ZaiModel>().is_err());
     }
 
     #[test]
     fn test_zai_request_serialization() {
-        let request = ZaiRequest::new("zai-gpt-4", vec![]);
+        let request = ZaiRequest::new("glm-4.7", vec![]);
         let json = serde_json::to_string(&request).unwrap();
-        assert!(json.contains("\"model\":\"zai-gpt-4\""));
+        assert!(json.contains("\"model\":\"glm-4.7\""));
     }
 
     #[test]
@@ -369,7 +372,7 @@ mod tests {
             "id": "chatcmpl-123",
             "object": "chat.completion",
             "created": 1234567890,
-            "model": "zai-gpt-4",
+            "model": "glm-4.7",
             "choices": [{
                 "index": 0,
                 "message": {
@@ -395,7 +398,7 @@ mod tests {
             "id": "chatcmpl-123",
             "object": "chat.completion.chunk",
             "created": 1234567890,
-            "model": "zai-gpt-4",
+            "model": "glm-4.7",
             "choices": [{
                 "index": 0,
                 "delta": {"content": "Hello"},

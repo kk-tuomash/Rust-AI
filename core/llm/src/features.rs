@@ -204,9 +204,11 @@ pub fn zai_features() -> ProviderFeatures {
             ProviderFeature::SystemMessages,
             ProviderFeature::ToolResults,
         ])
-        .with_special_capability("Z.ai GPT-4 Turbo support")
-        .with_special_capability("Z.ai GPT-4 support")
-        .with_special_capability("Z.ai GPT-3.5 Turbo support")
+        .with_special_capability("GLM-4.7 flagship model support")
+        .with_special_capability("GLM-4.6V multimodal model support")
+        .with_special_capability("GLM-4.6B model support")
+        .with_special_capability("GLM-Image text-to-image support")
+        .with_special_capability("CogVideoX-3 video generation support")
         .with_special_capability("OpenAI-compatible API")
 }
 

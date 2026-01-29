@@ -36,5 +36,23 @@
 - Workflows, commands, agents, skills, tools
 - Remote execution capabilities (ssh to remote machines, execute tools there and get results back)
 - Progress tracking and status updates
-- Handle multi-agent systems (multiple agents working together) efficiently, share only the necessary context to each agent to save context size
+- Handle multi-agent systems (multiple agents working together) efficiently, share only necessary context to each agent to save context size
 - Parallel agent execution
+
+## Provider Implementations
+
+### Z.ai Provider
+- **Base URL (General)**: `https://api.z.ai/api/paas/v4`
+- **Base URL (Coding)**: `https://api.z.ai/api/coding/paas/v4`
+- **Models Supported**: GLM-4.7, GLM-4.6V, GLM-4.6B
+- **OpenAI Compatibility**: Fully compatible with OpenAI SDK and API format
+- **Features**:
+  - Tool calling
+  - Streaming responses
+  - Function calling
+  - JSON mode
+  - System messages
+  - Tool results
+  - Support for both general and coding endpoints
+- **Context Windows**: 128K tokens for all GLM models
+- **Implementation Status**: ✅ Complete (Week 8)

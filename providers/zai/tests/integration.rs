@@ -9,28 +9,42 @@ use agent_nexus_core_llm::traits::Provider;
 #[tokio::test]
 async fn test_zai_model_from_str() {
     assert_eq!(
-        "zai-gpt-4-turbo".parse::<ZaiModel>().unwrap(),
-        ZaiModel::ZaiGPT4Turbo
+        "glm-4.7".parse::<ZaiModel>().unwrap(),
+        ZaiModel::Glm4_7
     );
-    assert_eq!("zai-gpt-4".parse::<ZaiModel>().unwrap(), ZaiModel::ZaiGPT4);
+    assert_eq!("glm-4.6v".parse::<ZaiModel>().unwrap(), ZaiModel::Glm4_6v);
     assert_eq!(
-        "zai-gpt-3.5-turbo".parse::<ZaiModel>().unwrap(),
-        ZaiModel::ZaiGPT35Turbo
+        "glm-4.6b".parse::<ZaiModel>().unwrap(),
+        ZaiModel::Glm4_6b
     );
 }
 
 #[tokio::test]
 async fn test_zai_model_as_str() {
-    assert_eq!(ZaiModel::ZaiGPT4Turbo.as_str(), "zai-gpt-4-turbo");
-    assert_eq!(ZaiModel::ZaiGPT4.as_str(), "zai-gpt-4");
-    assert_eq!(ZaiModel::ZaiGPT35Turbo.as_str(), "zai-gpt-3.5-turbo");
+    assert_eq!(ZaiModel::Glm4_7.as_str(), "glm-4.7");
+    assert_eq!(ZaiModel::Glm4_6v.as_str(), "glm-4.6v");
+    assert_eq!(ZaiModel::Glm4_6b.as_str(), "glm-4.6b");
 }
 
 #[tokio::test]
 async fn test_zai_model_context_window() {
-    assert_eq!(ZaiModel::ZaiGPT4Turbo.context_window(), 128_000);
-    assert_eq!(ZaiModel::ZaiGPT4.context_window(), 8_192);
-    assert_eq!(ZaiModel::ZaiGPT35Turbo.context_window(), 16_385);
+    assert_eq!(ZaiModel::Glm4_7.context_window(), 128_000);
+    assert_eq!(ZaiModel::Glm4_6v.context_window(), 128_000);
+    assert_eq!(ZaiModel::Glm4_6b.context_window(), 128_000);
+}
+
+#[tokio::test]
+async fn test_zai_model_as_str() {
+    assert_eq!(ZaiModel::Glm4_7.as_str(), "glm-4.7");
+    assert_eq!(ZaiModel::Glm4_6v.as_str(), "glm-4.6v");
+    assert_eq!(ZaiModel::Glm4_6b.as_str(), "glm-4.6b");
+}
+
+#[tokio::test]
+async fn test_zai_model_context_window() {
+    assert_eq!(ZaiModel::Glm4_7.context_window(), 128_000);
+    assert_eq!(ZaiModel::Glm4_6v.context_window(), 128_000);
+    assert_eq!(ZaiModel::Glm4_6b.context_window(), 128_000);
 }
 
 #[tokio::test]
@@ -38,9 +52,9 @@ async fn test_provider_list_models() {
     let provider = ZaiProvider::new("test-api-key");
     let models = provider.list_models().await.unwrap();
 
-    assert!(models.contains(&"zai-gpt-4-turbo".to_string()));
-    assert!(models.contains(&"zai-gpt-4".to_string()));
-    assert!(models.contains(&"zai-gpt-3.5-turbo".to_string()));
+    assert!(models.contains(&"glm-4.7".to_string()));
+    assert!(models.contains(&"glm-4.6v".to_string()));
+    assert!(models.contains(&"glm-4.6b".to_string()));
 }
 
 #[tokio::test]
@@ -68,18 +82,18 @@ async fn test_provider_create_model_invalid() {
 #[tokio::test]
 async fn test_provider_create_model_with_custom_api_key() {
     let provider = ZaiProvider::new("default-key");
-    let result = provider.create_model("zai-gpt-4-turbo", Some("custom-key")).await;
+    let result = provider.create_model("glm-4.7", Some("custom-key")).await;
     assert!(result.is_ok());
 
     let model = result.unwrap();
-    assert_eq!(model.model_name(), "zai-gpt-4-turbo");
+    assert_eq!(model.model_name(), "glm-4.7");
     assert_eq!(model.provider_name(), "zai");
 }
 
 #[tokio::test]
 async fn test_capability_detection() {
     let provider = ZaiProvider::new("test-api-key");
-    let model = provider.create_model("zai-gpt-4-turbo", None).await.unwrap();
+    let model = provider.create_model("glm-4.7", None).await.unwrap();
 
     assert!(model.supports_tools());
     assert!(model.supports_streaming());
@@ -88,9 +102,9 @@ async fn test_capability_detection() {
 #[tokio::test]
 async fn test_model_creation() {
     let provider = ZaiProvider::new("test-api-key");
-    let model = provider.create_model("zai-gpt-4-turbo", None).await.unwrap();
+    let model = provider.create_model("glm-4.7", None).await.unwrap();
 
-    assert_eq!(model.model_name(), "zai-gpt-4-turbo");
+    assert_eq!(model.model_name(), "glm-4.7");
     assert_eq!(model.provider_name(), "zai");
 }
 

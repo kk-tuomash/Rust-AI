@@ -41,7 +41,7 @@ impl Provider for ZaiProvider {
         // Parse model name
         let zai_model: ZaiModel = model.parse()
             .map_err(|_| ProviderError::InvalidConfig(format!(
-                "Invalid model name: {}. Supported models: zai-gpt-4-turbo, zai-gpt-4, zai-gpt-3.5-turbo",
+                "Invalid model name: {}. Supported models: glm-4.7, glm-4.6v, glm-4.6b",
                 model
             )))?;
 
@@ -56,9 +56,9 @@ impl Provider for ZaiProvider {
 
     async fn list_models(&self) -> Result<Vec<String>, ProviderError> {
         Ok(vec![
-            "zai-gpt-4-turbo".to_string(),
-            "zai-gpt-4".to_string(),
-            "zai-gpt-3.5-turbo".to_string(),
+            "glm-4.7".to_string(),
+            "glm-4.6v".to_string(),
+            "glm-4.6b".to_string(),
         ])
     }
 
@@ -115,10 +115,32 @@ mod tests {
     }
 
     #[tokio::test]
+    async fn test_provider_create_model() {
+        let provider = ZaiProvider::new("test-api-key");
+        let model = provider.create_model("glm-4.7", None).await;
+        assert!(model.is_ok());
+
+        let model = model.unwrap();
+        assert_eq!(model.model_name(), "glm-4.7");
+        assert_eq!(model.provider_name(), "zai");
+    }
+
+    #[tokio::test]
     async fn test_provider_create_model_invalid() {
         let provider = ZaiProvider::new("test-api-key");
         let model = provider.create_model("invalid-model", None).await;
         assert!(model.is_err());
+    }
+
+    #[tokio::test]
+    async fn test_provider_create_model_with_custom_api_key() {
+        let provider = ZaiProvider::new("default-key");
+        let model = provider.create_model("glm-4.7", Some("custom-key")).await;
+        assert!(model.is_ok());
+
+        let model = model.unwrap();
+        assert_eq!(model.model_name(), "glm-4.7");
+        assert_eq!(model.provider_name(), "zai");
     }
 
     #[tokio::test]

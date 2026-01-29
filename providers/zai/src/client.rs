@@ -41,6 +41,9 @@ pub struct ZaiConfig {
     /// Base URL
     pub base_url: Option<String>,
 
+    /// Use coding endpoint (for coding scenarios)
+    pub use_coding_endpoint: bool,
+
     /// Request timeout in seconds
     pub timeout: u64,
 
@@ -55,9 +58,10 @@ impl Default for ZaiConfig {
     fn default() -> Self {
         Self {
             base_url: None,
+            use_coding_endpoint: false,
             timeout: 120,
             retry_policy: None,
-            default_model: Some(ZaiModel::ZaiGPT4Turbo),
+            default_model: Some(ZaiModel::Glm4_7),
         }
     }
 }
@@ -79,16 +83,20 @@ impl ZaiClient {
             .build()
             .expect("Failed to create HTTP client");
 
-        // Get base URL
-        let base_url = config
-            .base_url
-            .unwrap_or_else(|| "https://api.z.ai/v1".to_string());
+        // Get base URL (general or coding endpoint)
+        let base_url = if let Some(url) = config.base_url {
+            url
+        } else if config.use_coding_endpoint {
+            crate::types::CODING_API_BASE_URL.to_string()
+        } else {
+            crate::types::API_BASE_URL.to_string()
+        };
 
         // Get retry policy
         let retry_policy = config.retry_policy.unwrap_or_default();
 
         // Get default model
-        let default_model = config.default_model.unwrap_or(ZaiModel::ZaiGPT4Turbo);
+        let default_model = config.default_model.unwrap_or(ZaiModel::Glm4_7);
 
         // Create rate limiter
         let rate_limiter = RateLimiter::new(ZAI_RATE_LIMITS);

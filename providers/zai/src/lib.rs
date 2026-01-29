@@ -13,7 +13,7 @@ pub mod types;
 pub use client::ZaiClient;
 pub use model::ZaiLanguageModel;
 pub use provider::ZaiProvider;
-pub use types::{ZaiModel, API_BASE_URL, CHAT_ENDPOINT};
+pub use types::{ZaiModel, API_BASE_URL, CODING_API_BASE_URL, CHAT_ENDPOINT};
 
 /// Z.ai provider version
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");
@@ -29,7 +29,16 @@ mod tests {
 
     #[test]
     fn test_api_constants() {
-        assert_eq!(API_BASE_URL, "https://api.z.ai/v1");
+        assert_eq!(API_BASE_URL, "https://api.z.ai/api/paas/v4");
+        assert_eq!(CODING_API_BASE_URL, "https://api.z.ai/api/coding/paas/v4");
         assert_eq!(CHAT_ENDPOINT, "/chat/completions");
+    }
+
+    #[test]
+    fn test_zai_provider_supports_both_endpoints() {
+        // Test that both general and coding endpoints are defined
+        assert!(!API_BASE_URL.is_empty());
+        assert!(!CODING_API_BASE_URL.is_empty());
+        assert!(!CHAT_ENDPOINT.is_empty());
     }
 }
