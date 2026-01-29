@@ -1,6 +1,6 @@
 //! Message transformation for provider compatibility
 
-use agent_nexus_types::{Message, MessagePart};
+use agent_nexus_types::Message;
 
 /// Message transformer for converting between different provider formats
 pub struct MessageTransformer;

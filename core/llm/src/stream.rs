@@ -58,7 +58,7 @@ pub struct SSEParser;
 
 impl SSEParser {
     /// Parse SSE event from a chunk of data
-    pub fn parse_event(chunk: &str) -> Option<StreamEvent> {
+    pub fn parse_event(_chunk: &str) -> Option<StreamEvent> {
         // SSE parsing logic would go here
         None
     }
@@ -104,10 +104,10 @@ mod tests {
         assert_eq!(parsed, Some(("data".to_string(), "test value".to_string())));
     }
 
-    #[allow(unused_variables)]
-    #[test]
-    fn test_channel_stream() {
-        let (tx, mut rx) = mpsc::channel(10);
+    #[tokio::test]
+    async fn test_channel_stream() {
+        use super::StreamResult;
+        let (tx, mut rx) = mpsc::channel::<StreamResult>(10);
         tx.send(Err(crate::traits::LLMError::Internal("test".to_string()))).await.unwrap();
         assert!(rx.recv().await.is_some());
     }

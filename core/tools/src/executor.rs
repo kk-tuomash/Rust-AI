@@ -3,7 +3,7 @@
 use std::collections::HashSet;
 use std::time::Instant;
 use tokio::sync::Semaphore;
-use tracing::{debug, info, warn};
+use tracing::{debug, info};
 
 use super::traits::{ToolContext, ToolError};
 use super::registry::ToolRegistry;
@@ -147,11 +147,20 @@ impl Clone for ToolExecutor {
 }
 
 /// Record of a tool call for doom loop detection
-#[derive(Debug, Clone, Hash, Eq, PartialEq)]
+#[derive(Debug, Clone, Eq, PartialEq)]
 struct CallRecord {
     tool_name: String,
     timestamp: Instant,
     args_hash: u64,
+}
+
+impl std::hash::Hash for CallRecord {
+    fn hash<H: std::hash::Hasher>(&self, state: &mut H) {
+        // Only hash the tool name and args hash, not the timestamp
+        // because Instant doesn't implement Hash
+        self.tool_name.hash(state);
+        self.args_hash.hash(state);
+    }
 }
 
 #[cfg(test)]

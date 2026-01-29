@@ -46,6 +46,7 @@ dependencies = [
  "agent-nexus-types",
  "anyhow",
  "async-trait",
+ "futures",
  "serde",
  "serde_json",
  "thiserror",
@@ -95,12 +96,14 @@ dependencies = [
  "agent-nexus-types",
  "anyhow",
  "async-trait",
+ "chrono",
  "serde",
  "serde_json",
  "thiserror",
  "tokio",
  "tokio-test",
  "tracing",
+ "uuid",
 ]
 
 [[package]]
@@ -110,12 +113,14 @@ dependencies = [
  "agent-nexus-types",
  "anyhow",
  "async-trait",
+ "chrono",
  "serde",
  "serde_json",
  "thiserror",
  "tokio",
  "tokio-test",
  "tracing",
+ "uuid",
 ]
 
 [[package]]
@@ -141,6 +146,7 @@ dependencies = [
  "agent-nexus-types",
  "anyhow",
  "async-trait",
+ "futures",
  "serde",
  "serde_json",
  "thiserror",

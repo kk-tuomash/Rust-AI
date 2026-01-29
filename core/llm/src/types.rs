@@ -1,6 +1,6 @@
 //! LLM-specific types
 
-use agent_nexus_types::{Message, MessagePart, ToolCall, ToolResult};
+use agent_nexus_types::ToolCall;
 use serde::{Deserialize, Serialize};
 
 /// Configuration for LLM generation

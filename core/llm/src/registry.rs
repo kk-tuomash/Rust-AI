@@ -3,10 +3,9 @@
 use std::collections::HashMap;
 use std::sync::Arc;
 use tokio::sync::RwLock;
-use tracing::{info, warn};
+use tracing::info;
 
 use super::traits::{LanguageModel, Provider, ProviderError};
-use super::types::LLMConfig;
 
 /// Provider registry for managing multiple LLM providers
 #[derive(Clone)]
@@ -64,7 +63,9 @@ impl ProviderRegistry {
         api_key: Option<&str>,
     ) -> Result<Arc<dyn LanguageModel>, ProviderError> {
         let provider = self.get_provider(provider_name).await?;
-        let model = provider.create_model(model_name, api_key).await?;
+        let boxed_model = provider.create_model(model_name, api_key).await?;
+        // Convert Box<dyn LanguageModel> to Arc<dyn LanguageModel>
+        let model: Arc<dyn LanguageModel> = Arc::from(boxed_model);
         Ok(model)
     }
 

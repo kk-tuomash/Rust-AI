@@ -3,7 +3,6 @@
 use async_trait::async_trait;
 use agent_nexus_types::{Agent, AgentConfig, AgentPermissions, Message};
 use std::pin::Pin;
-use futures::Stream;
 
 /// Agent trait for defining agent behavior
 #[async_trait]

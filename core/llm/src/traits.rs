@@ -1,7 +1,7 @@
 //! Core traits for LLM abstraction
 
 use async_trait::async_trait;
-use agent_nexus_types::{Message, ToolCall, ToolResult};
+use agent_nexus_types::Message;
 use std::pin::Pin;
 
 use super::types::{LLMConfig, LLMResponse, StreamEvent};
